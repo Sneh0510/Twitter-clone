@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Twitter Clone
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center text-white mb-4">Welcome to Twitter Clone</h1>
+
+    <div class="text-center mb-4">
+        <a class="btn btn-primary btn-lg shadow" href="{% url 'tweet_create' %}">
+            <i class="bi bi-pencil-square"></i> Create a Tweet
+        </a>
+    </div>
+
+    <div class="row g-4">
+        {% for tweet in tweets %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card h-100 shadow-sm border-0 rounded-4">
+                {% if tweet.photo %}
+                <img src="{{ tweet.photo.url }}" class="card-img-top rounded-top-4" alt="Tweet image" />
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-primary">
+                        <i class="bi bi-person-circle"></i> {{ tweet.user.username }}
+                    </h5>
+                    <p class="card-text">{{ tweet.text }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 d-flex justify-content-between">
+                    <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="text-white-50 fs-5">No tweets yet. Be the first to post!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
